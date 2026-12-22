@@ -9,7 +9,7 @@ type DocumentDoc=HydratedDocument<DocumentSchema>
 
 @Injectable()
 export class DocumentRepository implements IDocumentRepository{
-  constructor(@InjectModel(DocumentSchema.name)
+constructor(@InjectModel(DocumentSchema.name)
 readonly documentModel:Model<DocumentSchema>
 ){}
   

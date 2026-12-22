@@ -9,5 +9,9 @@ export const envValidationSchema=Joi.object({
   FRONTEND_URL:Joi.string().uri().required(),
   CLOUDINARY_CLOUD_NAME:Joi.string().required(),
   CLOUDINARY_API_KEY:Joi.string().required(),
-  CLOUDINARY_API_SECRET:Joi.string().required()
+  CLOUDINARY_API_SECRET:Joi.string().required(),
+  RAG_CHUNK_SIZE:Joi.number().positive().required(),
+  RAG_CHUNK_OVERLAP:Joi.number().positive().required(),
+  QDRANT_CLUSTER_ENDPOINT:Joi.string().required(),
+  QDRANT_API_KEY:Joi.string().required()
 })

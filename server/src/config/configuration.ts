@@ -20,4 +20,12 @@ export const appConfig = () => ({
     cloudinary_api_key:process.env.CLOUDINARY_API_KEY,
     cloudinary_api_secret:process.env.CLOUDINARY_API_SECRET
   },
+  rag:{
+    rag_chunk_size:Number(process.env.RAG_CHUNK_SIZE),
+    rag_chunk_overlap:Number(process.env.RAG_CHUNK_OVERLAP)
+  },
+  qdrant:{
+    qdrant_cluster_endpoint:process.env.QDRANT_CLUSTER_ENDPOINT,
+    qdrant_api_key:process.env.QDRANT_API_KEY
+  }
 });
