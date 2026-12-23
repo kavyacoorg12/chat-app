@@ -17,17 +17,14 @@ export interface QdrantSearchResult {
 }
 export interface IQdrantRepository {
   createCollection(): Promise<void>;
-
+  createPayloadIndex():Promise<void>
   collectionExists(): Promise<boolean>;
-
   upsertPoints(points: QdrantPoint[]): Promise<void>;
-
   searchVectors(
     vector: number[],
     limit: number,
     userId: string,
   ): Promise<QdrantSearchResult[]>;
-
   deletePoints(documentId: string): Promise<void>;
 }
 

@@ -19,14 +19,17 @@ export class QdrantRepositoryImpl implements IQdrantRepository ,OnModuleInit{
       ),
       apiKey: this.configService.getOrThrow<string>('qdrant.qdrant_api_key'),
     });
+   
   }
 
   async onModuleInit():Promise<void> {
     const exists=await this.collectionExists()
     if(!exists)
     {
-      this.createCollection()
+     await this.createCollection()
     }
+      await this.createPayloadIndex();
+
   }
   async createCollection(): Promise<void> {
     await this.client.createCollection(this.collectionName, {
@@ -36,6 +39,13 @@ export class QdrantRepositoryImpl implements IQdrantRepository ,OnModuleInit{
       },
     });
   }
+  async createPayloadIndex(): Promise<void> {
+  await this.client.createPayloadIndex(this.collectionName, {
+    field_name: 'userId',
+    field_schema: 'keyword',
+    wait: true,
+  });
+}
   async collectionExists(): Promise<boolean> {
     const result = await this.client.collectionExists(this.collectionName);
     return result.exists;
